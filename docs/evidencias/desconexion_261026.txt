@@ -1,0 +1,10 @@
+I (1004) MAIN: OLED listo; I2C ok=2, IRQ overrun=0, paquetes perdidos=0
+E (3004) MAIN: Fallo I2C: error=0x00000108 (ESP_ERR_INVALID_RESPONSE), I2C ok=200, I2C error=2, IRQ overrun=0, paquetes perdidos=0
+W (3004) MAIN: Reintentando la operación I2C pendiente
+E (3004) MAIN: Fallo I2C: error=0x00000108 (ESP_ERR_INVALID_RESPONSE), I2C ok=200, I2C error=3, IRQ overrun=0, paquetes perdidos=0
+W (4004) MAIN: Reintentando la operación I2C pendiente
+E (4004) MAIN: Fallo I2C: error=0x00000108 (ESP_ERR_INVALID_RESPONSE), I2C ok=200, I2C error=4, IRQ overrun=0, paquetes perdidos=0
+W (5004) MAIN: Reintentando la operación I2C pendiente
+E (5004) MAIN: Fallo I2C: error=0x00000108 (ESP_ERR_INVALID_RESPONSE), I2C ok=200, I2C error=5, IRQ overrun=0, paquetes perdidos=0
+W (6004) MAIN: Reintentando la operación I2C pendiente
+I (6004) MAIN: OLED listo; I2C ok=202, IRQ overrun=0, paquetes perdidos=0

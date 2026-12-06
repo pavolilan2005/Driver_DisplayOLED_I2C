@@ -1,0 +1,6 @@
+# The cooperative superloop intentionally occupies app_main on CPU0.
+# Keep the Task Watchdog enabled for other tasks, but do not require CPU0 Idle
+# to run while the practice superloop is active.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+
+# The OLED driver's own I2C0 ISR is marked IRAM_ATTR in oled_driver.c.

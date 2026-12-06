@@ -1,0 +1,67 @@
+# Doxygen configuration for the SSD1306 I2C driver.
+# Run from the project root: doxygen Doxyfile
+
+DOXYFILE_ENCODING       = UTF-8
+PROJECT_NAME            = "Driver I2C para OLED SSD1306"
+PROJECT_NUMBER          = "ESP-IDF 6.1"
+PROJECT_BRIEF           = "Driver I2C0 no bloqueante con ISR y superloop cooperativo"
+OUTPUT_DIRECTORY        = .build/doxygen
+OUTPUT_LANGUAGE         = Spanish
+BRIEF_MEMBER_DESC       = YES
+REPEAT_BRIEF            = NO
+ALWAYS_DETAILED_SEC     = YES
+FULL_PATH_NAMES         = NO
+JAVADOC_AUTOBRIEF       = NO
+OPTIMIZE_OUTPUT_FOR_C   = YES
+
+INPUT                   = main docs/brief.md docs/contrato.md \
+                          docs/diagrama_irq.md docs/referencias.md \
+                          docs/third_party_notices.md \
+                          docs/reporte/reporte_tecnico.md
+INPUT_ENCODING          = UTF-8
+FILE_PATTERNS           = *.h *.c *.md
+RECURSIVE               = YES
+EXCLUDE                  = build .build .git .devcontainer .vscode \
+                           docs/evidencias docs/html docs/latex output
+EXCLUDE_PATTERNS         = */build/* */.build/* */.git/* */html/* */latex/*
+USE_MDFILE_AS_MAINPAGE   = README.md
+IMAGE_PATH               = docs/assets
+MARKDOWN_SUPPORT         = YES
+AUTOLINK_SUPPORT         = YES
+
+EXTRACT_ALL              = NO
+EXTRACT_STATIC           = YES
+EXTRACT_PRIVATE          = NO
+SOURCE_BROWSER           = YES
+INLINE_SOURCES           = NO
+REFERENCES_RELATION      = YES
+REFERENCED_BY_RELATION   = YES
+VERBATIM_HEADERS         = YES
+
+GENERATE_HTML            = YES
+HTML_OUTPUT              = html
+HTML_COLORSTYLE_HUE      = 211
+HTML_COLORSTYLE_SAT      = 48
+HTML_COLORSTYLE_GAMMA    = 96
+HTML_DYNAMIC_MENUS       = YES
+HTML_DYNAMIC_SECTIONS    = YES
+GENERATE_TREEVIEW        = YES
+SEARCHENGINE             = YES
+HTML_EXTRA_STYLESHEET    = docs/doxygen-theme.css
+
+GENERATE_LATEX           = NO
+GENERATE_XML             = NO
+GENERATE_DOCSET          = NO
+GENERATE_MAN             = NO
+GENERATE_RTF             = NO
+GENERATE_TAGFILE         =
+HAVE_DOT                 = NO
+
+WARN_IF_UNDOCUMENTED     = YES
+WARN_IF_DOC_ERROR        = YES
+WARN_NO_PARAMDOC         = YES
+WARN_IF_INCOMPLETE_DOC   = YES
+WARN_IF_UNDOC_ENUM_VAL   = YES
+WARN_AS_ERROR            = FAIL_ON_WARNINGS
+WARN_LOGFILE             = .build/doxygen-warnings.log
+QUIET                    = NO

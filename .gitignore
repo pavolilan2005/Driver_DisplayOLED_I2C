@@ -1,0 +1,63 @@
+# ESP-IDF build output
+build/
+**/build/
+managed_components/
+components/.idf/
+**/components/.idf/
+.espressif/
+
+# Generated firmware and configuration
+*.bin
+*.elf
+*.map
+*.out
+*.o
+*.a
+flasher_args.json
+sdkconfig
+sdkconfig.old
+
+# Generated documentation and local reports
+.build/
+docs/html/
+docs/latex/
+docs/doxygen-warnings.log
+output/
+
+# Local editor and OS files
+.vscode/*.user
+.vscode/*.workspace
+*.user
+*.workspace
+*.suo
+*.sln.docstates
+.clangd/
+.ccls-cache/
+compile_commands.json
+.DS_Store
+.AppleDouble
+.LSOverride
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files and logs
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+dist/
+venv/
+.venv/
+env/
+

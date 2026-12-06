@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Secuencia de interrupción y procesamiento diferido del driver OLED</title>
+  <desc id="desc">Una aplicación encola un paquete, el superloop lo envía por I2C, una ISR corta publica una causa y el servicio consume el evento, avanza la máquina de estados y continúa la transmisión.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#e8f4f2"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#087e8b"/><stop offset="1" stop-color="#075e68"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#183244" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0 0 L11 5.5 L0 11Z" fill="#087e8b"/></marker>
+    <marker id="arrowGray" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0 0 L11 5.5 L0 11Z" fill="#758a99"/></marker>
+    <style>
+      .h1{font:700 31px 'Segoe UI',Arial,sans-serif;fill:#173345}.sub{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#526b7a}
+      .h2{font:700 18px 'Segoe UI',Arial,sans-serif;fill:#173345}.body{font:400 14px 'Segoe UI',Arial,sans-serif;fill:#526b7a}
+      .small{font:600 12px 'Segoe UI',Arial,sans-serif;fill:#526b7a}.white{fill:#fff}.wm{fill:#d8eff0}.card{fill:#fff;stroke:#d6e2e8;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect x="12" y="12" width="1256" height="736" rx="26" fill="url(#bg)"/>
+  <text x="56" y="68" class="h1">IRQ corta, trabajo diferido</text>
+  <text x="56" y="99" class="sub">I2C0 notifica cada fragmento; el superloop conserva la propiedad de la FSM y la cola.</text>
+  <g filter="url(#shadow)">
+    <rect x="65" y="158" width="250" height="150" rx="18" class="card"/>
+    <rect x="390" y="158" width="295" height="150" rx="18" class="card"/>
+    <rect x="760" y="158" width="235" height="150" rx="18" fill="url(#teal)" stroke="#075e68" stroke-width="1.5"/>
+    <rect x="1070" y="158" width="150" height="150" rx="18" class="card"/>
+    <rect x="760" y="420" width="235" height="180" rx="18" class="card"/>
+    <rect x="390" y="420" width="295" height="180" rx="18" class="card"/>
+  </g>
+  <text x="92" y="198" class="h2">API / aplicación</text>
+  <text x="92" y="232" class="body">app_main() · productor único</text>
+  <text x="92" y="260" class="body">copia texto o borrado</text>
+  <text x="92" y="286" class="small">cola circular: 8 paquetes</text>
+  <text x="418" y="198" class="h2">Superloop · oled_service()</text>
+  <text x="418" y="232" class="body">consume evento pendiente</text>
+  <text x="418" y="260" class="body">actualiza FSM y posición</text>
+  <text x="418" y="286" class="small">agenda como máximo un paso</text>
+  <text x="786" y="198" class="h2 white">I2C0 · ESP32</text>
+  <text x="786" y="232" class="body wm">START · WRITE · STOP</text>
+  <text x="786" y="260" class="body wm">100 kHz · fragmento ≤16 B</text>
+  <text x="786" y="286" class="small wm">GPIO21 SDA · GPIO22 SCL</text>
+  <text x="1091" y="198" class="h2">SSD1306</text>
+  <text x="1091" y="232" class="body">128 × 64</text>
+  <text x="1091" y="260" class="body">OLED I2C</text>
+  <text x="1091" y="286" class="small">dirección 0x3C</text>
+  <text x="786" y="462" class="h2">ISR IRAM · nivel 1</text>
+  <text x="786" y="496" class="body">lee y limpia causa</text>
+  <text x="786" y="524" class="body">actualiza contador</text>
+  <text x="786" y="554" class="small">publica evento compacto</text>
+  <text x="786" y="578" class="small">sin logs, esperas ni cola</text>
+  <text x="418" y="462" class="h2">Campos compartidos</text>
+  <text x="418" y="498" class="body">irq_last_status</text>
+  <text x="418" y="526" class="body">irq_event_pending</text>
+  <text x="418" y="558" class="small">overrun contado aparte de</text>
+  <text x="418" y="580" class="small">dropped_packets de la API</text>
+  <path d="M315 232 H378" fill="none" stroke="#087e8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="346" y="220" text-anchor="middle" class="small">encola</text>
+  <path d="M685 232 H748" fill="none" stroke="#087e8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="716" y="220" text-anchor="middle" class="small">FSM</text>
+  <path d="M995 232 H1058" fill="none" stroke="#087e8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1026" y="220" text-anchor="middle" class="small">bus I2C</text>
+  <path d="M878 308 V408" fill="none" stroke="#758a99" stroke-width="2.5" marker-end="url(#arrowGray)"/>
+  <text x="894" y="368" class="small">IRQ</text>
+  <path d="M760 510 H696" fill="none" stroke="#758a99" stroke-width="2.5" marker-end="url(#arrowGray)"/>
+  <text x="728" y="495" text-anchor="middle" class="small">publica</text>
+  <path d="M390 510 H350 V335 H535 V320" fill="none" stroke="#758a99" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowGray)"/>
+  <text x="342" y="408" transform="rotate(-90 342 408)" class="small">siguiente vuelta del superloop</text>
+  <rect x="65" y="650" width="1155" height="54" rx="13" fill="#ffffff" fill-opacity=".7" stroke="#d6e2e8"/>
+  <text x="90" y="683" class="body">Contrato: una API, un contexto de aplicación, mismo núcleo que asignó la IRQ; I2C de maestro único.</text>
+</svg>

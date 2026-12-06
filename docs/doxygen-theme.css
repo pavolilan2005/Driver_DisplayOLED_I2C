@@ -1,0 +1,132 @@
+/* Tema sobrio para el manual Doxygen del driver OLED. */
+:root {
+  --oled-ink: #132b3a;
+  --oled-muted: #526a79;
+  --oled-accent: #087e8b;
+  --oled-accent-dark: #075e68;
+  --oled-pale: #e8f5f5;
+  --oled-line: #d7e3e9;
+  --oled-code: #12212d;
+}
+
+body, table, div, p, dl, li, ul, ol, td, th, input, select {
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
+}
+
+body {
+  color: var(--oled-ink);
+  line-height: 1.62;
+}
+
+div#titlearea {
+  border-bottom: 3px solid var(--oled-accent);
+  box-shadow: 0 2px 12px rgba(19, 43, 58, 0.08);
+}
+
+div.header {
+  background: linear-gradient(120deg, #f7fbfc 0%, #e9f5f6 100%);
+}
+
+div.headertitle {
+  padding: 22px 28px 18px;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--oled-ink);
+  letter-spacing: -0.015em;
+}
+
+div.contents {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 28px 48px;
+}
+
+div.contents h1:first-child {
+  margin-top: 20px;
+  font-size: 2.15em;
+}
+
+div.contents h2 {
+  margin-top: 1.8em;
+  padding-bottom: 0.34em;
+  border-bottom: 1px solid var(--oled-line);
+}
+
+div.contents a, div.contents a:visited {
+  color: var(--oled-accent-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+div.contents blockquote {
+  margin: 1.3em 0;
+  padding: 0.75em 1.1em;
+  border-left: 4px solid var(--oled-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--oled-pale);
+  color: var(--oled-ink);
+}
+
+div.contents table {
+  width: 100%;
+  margin: 1.1em 0 1.5em;
+  border: 1px solid var(--oled-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+div.contents th {
+  background: #edf5f7;
+  color: var(--oled-ink);
+  font-weight: 650;
+}
+
+div.contents td, div.contents th {
+  padding: 9px 12px;
+  border-right: 1px solid var(--oled-line);
+  border-bottom: 1px solid var(--oled-line);
+  vertical-align: top;
+}
+
+div.contents tr:last-child td { border-bottom: 0; }
+div.contents td:last-child, div.contents th:last-child { border-right: 0; }
+div.contents tr:nth-child(even) td { background: #fbfdfe; }
+
+div.fragment, pre.fragment, div.line {
+  border-radius: 7px;
+}
+
+div.fragment, pre.fragment {
+  border-left: 4px solid var(--oled-accent);
+  box-shadow: 0 2px 8px rgba(19, 43, 58, 0.08);
+}
+
+code, tt {
+  color: #075e68;
+  font-family: Consolas, "Cascadia Code", monospace;
+}
+
+div.contents img {
+  max-width: 100%;
+  height: auto;
+}
+
+div.contents .image {
+  margin: 24px auto;
+  text-align: center;
+}
+
+div.contents .image img {
+  border: 1px solid var(--oled-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(19, 43, 58, 0.08);
+}
+
+@media (max-width: 760px) {
+  div.contents { padding: 8px 16px 32px; }
+  div.contents table { display: block; overflow-x: auto; }
+  div.headertitle { padding: 16px; }
+}
